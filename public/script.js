@@ -3,17 +3,17 @@ const input = document.getElementById('user-input');
 const chatBox = document.getElementById('chat-box');
 
 /**
- * Mengubah teks Markdown dasar menjadi HTML yang aman untuk ditampilkan.
- * Fungsi ini mendukung:
- * - Blok kode (```)
- * - Kode inline (`)
- * - Teks tebal (**)
- * - Daftar/list (* atau -)
- * @param {string} text Teks mentah dari AI.
- * @returns {string} HTML yang sudah diformat dan aman.
+ * Renders basic Markdown text into safe HTML.
+ * This function supports:
+ * - Code blocks (```)
+ * - Inline code (`)
+ * - Bold text (**)
+ * - Lists (* or -)
+ * @param {string} text The raw text from the AI.
+ * @returns {string} The formatted and safe HTML.
  */
 function renderMarkdown(text) {
-  // Fungsi untuk escape HTML demi keamanan
+  // Security: Escape HTML to prevent XSS.
   const escapeHtml = (str) =>
     str
       .replace(/&/g, '&amp;')
